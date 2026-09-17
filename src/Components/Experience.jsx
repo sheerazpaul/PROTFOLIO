@@ -16,7 +16,7 @@ const Experience = () => {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="experience" className="relative py-24 md:py-32">
+    <section id="experience" className="relative scroll-mt-28 py-24 md:py-32">
       <div className="mx-auto max-w-5xl px-6 md:px-8">
         <SectionHeading
           eyebrow="Career"

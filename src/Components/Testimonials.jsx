@@ -44,7 +44,7 @@ const Testimonials = () => {
   const current = testimonials[index];
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32">
+    <section id="testimonials" className="relative scroll-mt-28 py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-6 md:px-8">
         <SectionHeading
           eyebrow="Testimonials"

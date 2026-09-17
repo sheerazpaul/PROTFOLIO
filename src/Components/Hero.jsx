@@ -132,7 +132,7 @@ const Hero = () => {
             >
               <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-primary/25 via-secondary/15 to-accent/20 blur-3xl" />
 
-              <div className="relative rounded-[2rem] gradient-border p-[3px]">
+              <div className="relative rounded-[2rem] gradient-border p-[3px] shadow-2xl shadow-primary/20">
                 <div className="relative overflow-hidden rounded-[2rem] bg-surface">
                   <img
                     src={personal.profileImage}
@@ -140,7 +140,7 @@ const Hero = () => {
                     className="h-[26rem] w-full object-cover object-top md:h-[30rem]"
                     loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-50" />
                 </div>
               </div>
 

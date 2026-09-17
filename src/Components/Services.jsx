@@ -33,7 +33,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="relative py-24 md:py-32">
+    <section id="services" className="relative scroll-mt-28 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
         <SectionHeading
           eyebrow="Services"

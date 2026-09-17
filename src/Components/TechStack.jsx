@@ -34,7 +34,7 @@ const Row = () => (
 
 const TechStack = () => {
   return (
-    <section id="tech-stack" className="relative py-20 md:py-24">
+    <section id="tech-stack" className="relative scroll-mt-28 py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
         <SectionHeading
           eyebrow="Tech Stack"

@@ -51,8 +51,8 @@ const Navbar = () => {
       >
         <div className="mx-auto max-w-7xl">
           <div
-            className={`mt-4 flex items-center justify-between rounded-2xl px-4 sm:px-6 h-16 transition-all duration-500 ${
-              scrolled ? "glass shadow-lg shadow-black/10" : "border border-transparent"
+            className={`mt-4 flex items-center justify-between rounded-2xl px-4 sm:px-6 h-16 glass transition-all duration-500 ${
+              scrolled ? "shadow-lg shadow-black/10" : ""
             }`}
           >
             <button
