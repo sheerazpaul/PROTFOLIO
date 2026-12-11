@@ -92,15 +92,16 @@ const Contact = () => {
                 {socialLinks.map((s) => {
                   const Icon = socialIcons[s.icon] || Sparkles;
                   return (
-                    <Magnetic key={s.name} strength={0.25}>
+                    <Magnetic key={s.name} strength={0.25} className="flex-1">
                       <a
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={s.name}
-                        className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl glass text-muted transition-all duration-300 hover:text-ink hover:border-primary/40"
+                        className="flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl glass px-5 text-sm font-medium text-muted transition-all duration-300 hover:text-ink hover:border-primary/40"
                       >
-                        <Icon size={17} /> {s.name}
+                        <Icon size={17} className="shrink-0" />
+                        <span>{s.name}</span>
                       </a>
                     </Magnetic>
                   );
