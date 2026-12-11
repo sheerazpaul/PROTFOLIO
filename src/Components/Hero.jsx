@@ -151,7 +151,7 @@ const Hero = () => {
                 className="absolute -left-4 top-16 sm:-left-8 float-slow"
               >
                 <div className="glass rounded-2xl px-4 py-3 shadow-xl shadow-black/20">
-                  <p className="font-display text-2xl font-bold text-gradient">1+</p>
+                  <p className="font-display text-2xl font-bold text-gradient">2+</p>
                   <p className="text-xs text-muted">Years Experience</p>
                 </div>
               </motion.div>
@@ -163,7 +163,7 @@ const Hero = () => {
                 className="absolute -right-3 top-1/2 sm:-right-8 float-slower"
               >
                 <div className="glass rounded-2xl px-4 py-3 shadow-xl shadow-black/20">
-                  <p className="font-display text-2xl font-bold text-gradient">9+</p>
+                  <p className="font-display text-2xl font-bold text-gradient">{Profile.ProjectsLink.length}+</p>
                   <p className="text-xs text-muted">Projects Shipped</p>
                 </div>
               </motion.div>

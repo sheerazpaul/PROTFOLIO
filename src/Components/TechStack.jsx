@@ -1,5 +1,5 @@
 import { FaReact } from "react-icons/fa6";
-import { SiNextdotjs, SiTypescript, SiNodedotjs, SiPython, SiDjango, SiPostgresql, SiDocker, SiAmazonwebservices } from "react-icons/si";
+import { SiNextdotjs, SiTypescript, SiNodedotjs, SiPython, SiDjango, SiPostgresql, SiRedis, SiCelery, SiDocker, SiAmazonwebservices } from "react-icons/si";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
@@ -11,6 +11,8 @@ const stack = [
   { name: "Python", icon: SiPython, color: "#3776AB" },
   { name: "Django", icon: SiDjango, color: "#44B78B" },
   { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+  { name: "Redis", icon: SiRedis, color: "#DC382D" },
+  { name: "Celery", icon: SiCelery, color: "#37814A" },
   { name: "Docker", icon: SiDocker, color: "#2496ED" },
   { name: "AWS", icon: SiAmazonwebservices, color: "#FF9900" },
 ];

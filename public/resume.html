@@ -150,7 +150,32 @@
 
     /* Projects */
     .project-item { margin-bottom: 14px; }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .project-title { font-size: 14px; font-weight: 600; color: #0f172a; }
+    .project-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f766e;
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .project-status {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     .project-tech {
       display: inline-block;
       font-size: 11px;
@@ -305,21 +330,29 @@
               <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>Django / Django REST</span><span>82%</span></div>
+              <div class="skill-header"><span>Django / Django REST</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>PostgreSQL / MySQL</span><span>82%</span></div>
               <div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>REST APIs / GraphQL</span><span>80%</span></div>
-              <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+              <div class="skill-header"><span>Redis / Celery</span><span>78%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:78%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>MySQL / OOP</span><span>80%</span></div>
-              <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+              <div class="skill-header"><span>REST APIs / GraphQL</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
             </div>
           </div>
 
           <div class="skill-group">
-            <div class="skill-group-label">Tools</div>
+            <div class="skill-group-label">Tools &amp; DevOps</div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Docker / Linux</span><span>82%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div>
+            </div>
             <div class="skill-item">
               <div class="skill-header"><span>Git / GitHub</span><span>88%</span></div>
               <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
@@ -329,8 +362,24 @@
               <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>Vercel / Linux</span><span>80%</span></div>
-              <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+              <div class="skill-header"><span>Vercel</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-label">AI &amp; Prompting</div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Claude / Codex</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Cursor / Antigravity</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Prompt Engineering</span><span>92%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div>
             </div>
           </div>
         </div>
@@ -355,7 +404,7 @@
         <div class="section">
           <div class="section-title">Professional Summary</div>
           <p class="summary">
-            Full Stack Developer with 1+ year of experience architecting and delivering production-grade web applications. Specialize in React-driven frontends and Django-powered backends with a strong focus on clean architecture, API design, and performance optimization. Proven track record of shipping 5+ client projects and reducing load times by 30% through advanced optimization techniques.
+            Full Stack Developer with 2+ years of experience architecting and delivering production-grade web applications. Specialize in React-driven frontends and Python/Django &amp; Django REST Framework backends backed by PostgreSQL, Docker, Redis, and Celery, with a strong focus on clean architecture, API design, and performance optimization. Proven track record shipping live production platforms including Dine3D (dine3d.com) and Launch Lab (launchlab.pk) while reducing load times by 30%.
           </p>
         </div>
 
@@ -371,13 +420,30 @@
               <div class="exp-date">2025 — Present</div>
             </div>
             <p class="exp-desc">
-              Delivered end-to-end full-stack features across 5+ client projects — from React frontends to Django REST APIs. Collaborated with cross-functional teams, participated in code reviews, and maintained high code quality standards.
+              Delivered end-to-end full-stack features across production platforms including Dine3D (dine3d.com) and Launch Lab (launchlab.pk) — from React frontends to Django REST APIs, PostgreSQL, Docker, Redis, and Celery.
             </p>
             <ul class="exp-list">
-              <li>Architected and maintained scalable web applications using React and Django, serving diverse client requirements.</li>
-              <li>Engineered robust REST API integrations and optimized database query performance for faster data delivery.</li>
+              <li>Architected and maintained scalable production web applications using React, Django, and Django REST Framework.</li>
+              <li>Engineered PostgreSQL/MySQL schemas, Redis caching layers, and Celery background task queues for asynchronous workloads.</li>
+              <li>Containerized backend services and development environments with Docker for reliable Linux deployments.</li>
               <li>Decreased initial application load times by 30% through advanced asset optimization, lazy loading, and code splitting.</li>
-              <li>Collaborated with cross-functional teams to implement responsive, high-performance UI components.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Front End Developer</div>
+                <div class="exp-company">UMEGS</div>
+              </div>
+              <div class="exp-date">2024 — 2025</div>
+            </div>
+            <p class="exp-desc">
+              Delivered responsive, accessible, cross-browser web interfaces for enterprise clients using React, JavaScript, and modern CSS.
+            </p>
+            <ul class="exp-list">
+              <li>Translated UX wireframes into reusable React component libraries, cutting team UI development time by 30%.</li>
+              <li>Integrated REST APIs and optimized front-end rendering, reducing page load times by 25%.</li>
             </ul>
           </div>
         </div>
@@ -387,7 +453,32 @@
           <div class="section-title">Featured Projects</div>
 
           <div class="project-item">
-            <div class="project-title">EV Route</div>
+            <div class="project-header">
+              <div class="project-title">Dine3D <span class="project-status">Live Production</span></div>
+              <a class="project-link" href="https://dine3d.com/" target="_blank" rel="noopener noreferrer">dine3d.com ↗</a>
+            </div>
+            <div class="project-tech">React • Django • Django REST • PostgreSQL • Redis • Celery • Docker</div>
+            <div class="project-desc">
+              Interactive restaurant operating system and digital discovery platform featuring browser-based 3D QR menus, offline-resilient POS, kitchen display management, and real-time order tracking.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-header">
+              <div class="project-title">Launch Lab <span class="project-status">Currently Building</span></div>
+              <a class="project-link" href="https://launchlab.pk/" target="_blank" rel="noopener noreferrer">launchlab.pk ↗</a>
+            </div>
+            <div class="project-tech">React • Django • Django REST • Docker • Redis • Tailwind CSS</div>
+            <div class="project-desc">
+              Hands-on, project-based IT training and tech learning platform operated by UMEGS. Actively developing and scaling the web platform, program portals, and containerized deployment workflows.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-header">
+              <div class="project-title">EV Route</div>
+              <a class="project-link" href="https://ev-route-lge2.vercel.app/" target="_blank" rel="noopener noreferrer">ev-route-lge2.vercel.app ↗</a>
+            </div>
             <div class="project-tech">React • Google Maps API • Tailwind CSS</div>
             <div class="project-desc">
               A mapping and navigation application tailored for Electric Vehicles, integrating real-time charging station locations and route optimization.
@@ -395,34 +486,24 @@
           </div>
 
           <div class="project-item">
-            <div class="project-title">Cinemorsel</div>
-            <div class="project-tech">React • Python • Django</div>
+            <div class="project-header">
+              <div class="project-title">WorkFlow</div>
+              <a class="project-link" href="https://workflow-delta-two.vercel.app/" target="_blank" rel="noopener noreferrer">workflow-delta-two.vercel.app ↗</a>
+            </div>
+            <div class="project-tech">React • Node.js • REST API • Tailwind CSS</div>
             <div class="project-desc">
-              A modern review and ratings platform for cinephiles with dynamic content generation, user authentication, and RESTful API backend.
+              A streamlined workflow management tool for teams to collaborate and track project progress.
             </div>
           </div>
 
           <div class="project-item">
-            <div class="project-title">MDST Landing Page</div>
+            <div class="project-header">
+              <div class="project-title">MDST Landing Page</div>
+              <a class="project-link" href="https://mdst-market-react.vercel.app/" target="_blank" rel="noopener noreferrer">mdst-market-react.vercel.app ↗</a>
+            </div>
             <div class="project-tech">React • Framer Motion • Tailwind CSS</div>
             <div class="project-desc">
               High-performance marketing landing page with complex animations, optimized assets, and a focus on conversion-driven design.
-            </div>
-          </div>
-
-          <div class="project-item">
-            <div class="project-title">Movie Discovery App</div>
-            <div class="project-tech">React • REST API • Tailwind CSS</div>
-            <div class="project-desc">
-              A cinematic discovery platform fetching real-time movie data from the TMDB database with search, filtering, and responsive UI.
-            </div>
-          </div>
-
-          <div class="project-item">
-            <div class="project-title">Currency Converter</div>
-            <div class="project-tech">React • Financial API • Tailwind CSS</div>
-            <div class="project-desc">
-              Real-time exchange rate calculator integrating live financial APIs with a clean, intuitive interface.
             </div>
           </div>
         </div>

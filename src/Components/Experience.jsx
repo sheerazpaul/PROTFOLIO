@@ -8,7 +8,7 @@ import Profile from "../Profile.json";
 
 const roleTech = {
   "Front End Developer": ["React", "JavaScript", "CSS3", "REST APIs", "Responsive Design", "Git"],
-  "Full Stack Developer": ["React", "Django", "Python", "REST APIs", "PostgreSQL", "Docker"],
+  "Full Stack Developer": ["React", "Django", "Django REST", "Python", "REST APIs", "PostgreSQL", "Redis", "Celery", "Docker"],
 };
 
 const Experience = () => {

@@ -6,6 +6,15 @@ import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
 import Profile from "../Profile.json";
 
+const formatDomain = (url) => {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  }
+};
+
 const Projects = () => {
   const projects = Profile.ProjectsLink;
   const githubUrl = "https://github.com/sheerazpaul";
@@ -26,34 +35,46 @@ const Projects = () => {
             src={project.img}
             alt={project.title}
             loading="lazy"
-            className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="aspect-video w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-          {i < 2 && (
+          {project.status ? (
+            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-semibold text-ink">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              {project.status}
+            </span>
+          ) : i < 2 ? (
             <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-xs font-semibold text-ink">
               <Star size={12} className="fill-accent text-accent" />
               Featured
             </span>
-          )}
-          <div className="absolute right-4 top-4 flex gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100">
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} on GitHub`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl glass text-ink transition-colors hover:bg-primary"
-            >
-              <Github size={15} />
-            </a>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-secondary"
-            >
-              <ExternalLink size={15} />
-            </a>
+          ) : null}
+          <div className="absolute right-4 top-4 flex gap-2 opacity-100 sm:opacity-0 transition-all duration-300 sm:group-hover:opacity-100">
+            {!project.isPrivate && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} on GitHub`}
+                className="flex h-9 w-9 items-center justify-center rounded-xl glass text-ink transition-colors hover:bg-primary"
+              >
+                <Github size={15} />
+              </a>
+            )}
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} live`}
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-secondary"
+              >
+                <ExternalLink size={15} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -69,6 +90,29 @@ const Projects = () => {
               </span>
             ))}
           </div>
+          {project.url && (
+            <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-secondary"
+              >
+                {formatDomain(project.url)}
+                <ExternalLink size={13} />
+              </a>
+              {!project.isPrivate && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-ink"
+                >
+                  <Github size={13} /> Code
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </SpotlightCard>
     </motion.div>
@@ -90,19 +134,30 @@ const Projects = () => {
         <Reveal className="mb-6">
           <SpotlightCard className="glass overflow-hidden rounded-3xl">
             <div className="grid lg:grid-cols-2">
-              <div className="relative overflow-hidden">
+              <div className="relative min-h-[18rem] overflow-hidden lg:min-h-[26rem]">
                 <img
                   src={featured.img}
                   alt={featured.title}
                   loading="lazy"
-                  className="h-64 w-full object-cover transition-transform duration-700 lg:h-full"
+                  className="h-72 w-full object-cover object-top transition-transform duration-700 lg:absolute lg:inset-0 lg:h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/40" />
               </div>
               <div className="relative flex flex-col justify-center p-8 md:p-12">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-                  <ArrowUpRight size={13} /> Flagship Project
-                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                    <ArrowUpRight size={13} /> Flagship Project
+                  </span>
+                  {featured.status && (
+                    <span className="inline-flex w-fit items-center gap-2 rounded-full bg-accent/15 px-3.5 py-1.5 text-xs font-semibold text-accent">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                      </span>
+                      {featured.status}
+                    </span>
+                  )}
+                </div>
                 <h3 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">{featured.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">{featured.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -120,19 +175,21 @@ const Projects = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-secondary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/40"
                     >
-                      Live Demo <ExternalLink size={15} />
+                      Visit {formatDomain(featured.url) || "Live Demo"} <ExternalLink size={15} />
                     </a>
                   </Magnetic>
-                  <Magnetic>
-                    <a
-                      href={githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-2xl glass px-6 py-3.5 font-display text-sm font-semibold text-ink transition-colors hover:bg-border"
-                    >
-                      <Github size={15} /> Source
-                    </a>
-                  </Magnetic>
+                  {!featured.isPrivate && (
+                    <Magnetic>
+                      <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-2xl glass px-6 py-3.5 font-display text-sm font-semibold text-ink transition-colors hover:bg-border"
+                      >
+                        <Github size={15} /> Source
+                      </a>
+                    </Magnetic>
+                  )}
                 </div>
               </div>
             </div>

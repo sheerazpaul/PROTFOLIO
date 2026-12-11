@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Palette, Database, Wrench } from "lucide-react";
+import { Palette, Database, Wrench, Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
 import Reveal from "./Reveal";
@@ -9,6 +9,7 @@ const groups = [
   { key: "frontend", title: "Frontend", icon: Palette, accent: "#4F46E5" },
   { key: "backend", title: "Backend", icon: Database, accent: "#06B6D4" },
   { key: "tools", title: "Tools", icon: Wrench, accent: "#22C55E" },
+  { key: "ai", title: "AI & Prompting", icon: Sparkles, accent: "#A855F7" },
 ];
 
 const Skills = () => {
@@ -27,10 +28,10 @@ const Skills = () => {
           description="A pragmatic toolkit refined through real production work — measured, honest, and continuously improving."
         />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {groups.map((group, gi) => {
             const Icon = group.icon;
-            const items = skills[group.key];
+            const items = skills[group.key] || [];
             return (
               <Reveal key={group.key} delay={gi * 0.12}>
                 <SpotlightCard className="glass h-full rounded-3xl p-7">

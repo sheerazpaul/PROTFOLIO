@@ -9,12 +9,12 @@ import Profile from "../Profile.json";
 
 const About = () => {
   const { personal, about, experience } = Profile;
-  const allSkills = [...Profile.skills.frontend, ...Profile.skills.backend, ...Profile.skills.tools];
+  const allSkills = [...Profile.skills.frontend, ...Profile.skills.backend, ...Profile.skills.tools, ...(Profile.skills.ai || [])];
 
   const stats = [
-    { end: 1, suffix: "+", label: "Years Experience" },
-    { end: 9, suffix: "+", label: "Projects Shipped" },
-    { end: 8, suffix: "+", label: "Technologies" },
+    { end: 2, suffix: "+", label: "Years Experience" },
+    { end: Profile.ProjectsLink.length, suffix: "+", label: "Projects Shipped" },
+    { end: allSkills.length, suffix: "+", label: "Technologies" },
     { end: 100, suffix: "%", label: "Commitment" },
   ];
 

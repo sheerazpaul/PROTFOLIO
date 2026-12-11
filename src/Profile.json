@@ -18,21 +18,21 @@
 
    "about": {
     "title": "About Me",
-    "description": "Full Stack Developer with 1+ year of experience architecting and delivering production-grade web applications. I specialize in React-driven frontends and Django-powered backends, with a strong focus on clean architecture, API design, and performance optimization. Every project I ship is built to scale — from the database schema to the last pixel."
+    "description": "Full Stack Developer with 2+ years of experience architecting and delivering production-grade web applications. I specialize in React-driven frontends and Django-powered backends backed by PostgreSQL, Docker, Redis, and Celery - with a strong focus on clean architecture, API design, and performance optimization. Every project I ship is built to scale - from the database schema to the last pixel."
   },
     "experience": [
     {
       "company": "UMEGS",
       "role": "Front End Developer",
-      "duration": " 2025",
+      "duration": "2024 - 2025",
       "description": "Built and maintained responsive, high-performance web interfaces for enterprise clients. Collaborated with design and backend teams to deliver pixel-perfect UI components and seamless user experiences."
     },
     {
       "company": "UMEGS",
       "role": "Full Stack Developer",
       "isBusiness": true,
-      "duration": "2025- Present",
-      "description": "Architected and shipped 5+ production web applications using React, Django, and RESTful APIs. Reduced initial load times by 30% through code splitting and asset optimization."
+      "duration": "2025 - Present",
+      "description": "Architected and shipped production web platforms including Dine3D (dine3d.com) and Launch Lab (launchlab.pk) using React, Django, Django REST Framework, PostgreSQL, Docker, Redis, and Celery. Reduced initial load times by 30% through code splitting and asset optimization."
     }
   ],
 
@@ -54,11 +54,15 @@
       { "name": "Flask", "icon": "flask", "level": 70 },
       { "name": "GraphQL", "icon": "graphql", "level": 65 },
       { "name": "REST APIs", "icon": "api", "level": 88 },
+      { "name": "PostgreSQL", "icon": "postgresql", "level": 82 },
+      { "name": "Redis", "icon": "redis", "level": 78 },
+      { "name": "Celery", "icon": "celery", "level": 78 },
       { "name": "MySQL", "icon": "sql", "level": 78 },
       { "name": "OOP", "icon": "code", "level": 85 },
       { "name": "DataGrip", "icon": "code", "level": 85 }
     ],
     "tools": [
+      { "name": "Docker", "icon": "docker", "level": 82 },
       { "name": "Postman", "icon": "postman", "level": 85 },
       { "name": "Git", "icon": "git", "level": 88 },
       { "name": "GitHub", "icon": "github", "level": 88 },
@@ -66,6 +70,13 @@
       { "name": "VS Code", "icon": "vscode", "level": 92 },
       { "name": "Figma", "icon": "figma", "level": 70 },
       { "name": "Linux", "icon": "linux", "level": 75 }
+    ],
+    "ai": [
+      { "name": "Claude", "icon": "claude", "level": 90 },
+      { "name": "Codex", "icon": "codex", "level": 88 },
+      { "name": "Cursor", "icon": "cursor", "level": 90 },
+      { "name": "Antigravity", "icon": "antigravity", "level": 90 },
+      { "name": "Prompt Engineering", "icon": "prompting", "level": 92 }
     ]
   },
 
@@ -79,6 +90,24 @@
     }
   ],
      "ProjectsLink" : [
+    {
+      "title": "Dine3D",
+      "url": "https://dine3d.com/",
+      "img": "/images/dine3d.jpg",
+      "status": "Live Production",
+      "isPrivate": true,
+      "description": "Interactive restaurant operating system and digital discovery platform featuring browser-based 3D QR menus, offline-resilient POS, kitchen display management, and real-time order tracking.",
+      "tech": ["React", "Django", "Django REST", "PostgreSQL", "Redis", "Celery", "Docker", "Tailwind CSS"]
+    },
+    {
+      "title": "Launch Lab",
+      "url": "https://launchlab.pk/",
+      "img": "/images/launchlab.png",
+      "status": "Live · Currently Building",
+      "isPrivate": true,
+      "description": "Hands-on, project-based IT training and tech learning platform operated by UMEGS. Actively developing and scaling the web platform, program portals, and containerized deployment workflows.",
+      "tech": ["React", "Django", "Django REST", "Docker", "Redis", "Tailwind CSS"]
+    },
     {
       "title": "EV Route",
       "url": "https://ev-route-lge2.vercel.app/",
@@ -129,7 +158,7 @@
       "tech": ["React", "Node.js", "REST API","Tailwind CSS","Framer Motion"]
     },
      {
-      "title": "Weather_App",
+      "title": "Weather App",
       "url": "https://weather-gilt-nine-43.vercel.app/",
       "img": "/images/Weather_App.png",
       "description": "A real-time weather dashboard that displays current conditions, hourly forecasts, and 7-day outlooks using data from a public weather API with geolocation support.",
@@ -148,7 +177,7 @@
   "Work Experience": [
     {
       "role": "Front End Developer",
-      "duration": "  2025",
+      "duration": "2024 - 2025",
       "company": "UMEGS",
       "AboutCompany": "UMEGS is a technology firm focused on delivering enterprise-grade web solutions and digital transformation services.",
       "responsibilities": [
@@ -169,15 +198,16 @@
       "company": "UMEGS",
       "AboutCompany": "UMEGS is a technology firm focused on delivering enterprise-grade web solutions and digital transformation services.",
       "responsibilities": [
-        "Architected and maintained scalable web applications using React and Django.",
-        "Engineered robust REST API integrations and optimized database query performance.",
+        "Architected and maintained production web applications including Dine3D (dine3d.com) and Launch Lab (launchlab.pk) using React, Django, and Django REST Framework.",
+        "Engineered scalable REST APIs, PostgreSQL/MySQL schemas, Redis caching layers, and Celery background task queues for asynchronous workloads.",
+        "Containerized services with Docker for reproducible development and production deployments across Linux environments.",
         "Collaborated with cross-functional teams to implement responsive, high-performance UI components."
       ],
       "achievements": [
         "Successfully delivered 5+ complex client projects, ensuring high code quality and test coverage.",
         "Decreased initial application load times by 30% through advanced asset optimization and code splitting."
       ],
-      "description": "Delivered end-to-end full-stack features across 5+ client projects — from React frontends to Django REST APIs. Collaborated with cross-functional teams, participated in code reviews, and maintained high code quality standards throughout the development lifecycle."
+      "description": "Delivered end-to-end full-stack features across production platforms including Dine3D (dine3d.com) and Launch Lab (launchlab.pk) - from React frontends to Django REST APIs, PostgreSQL, Docker, Redis, and Celery. Collaborated with cross-functional teams, participated in code reviews, and maintained high code quality standards."
     }
   ],
   "posts": [
@@ -235,7 +265,7 @@
     "email": "sheerazpaulp@gmail.com",
     "phone": "+92 315 1088177",
     "location": "Gujranwala, Pakistan",
-    "text": "© 2025 Sheeraz Paul. All rights reserved."
+    "text": "© 2026 Sheeraz Paul. All rights reserved."
   },
   "socialLinks": [
     {

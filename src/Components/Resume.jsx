@@ -13,6 +13,18 @@ import {
 } from "lucide-react";
 import profile from "../Profile.json";
 
+const SUMMARY_TEXT =
+  "Full Stack Developer with 2+ years of experience architecting and delivering production-grade web applications. Proven expertise in React-driven frontends, Python/Django and Django REST Framework backends, PostgreSQL and MySQL databases, and scalable infrastructure powered by Docker, Redis, and Celery. Leverages AI-assisted engineering workflows (Claude, Codex, Cursor, Antigravity, and prompt engineering) to accelerate shipping live platforms including Dine3D (dine3d.com) and Launch Lab (launchlab.pk).";
+
+const formatDomain = (url) => {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  }
+};
+
 const Resume = ({ onBack }) => {
   const printRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
@@ -33,6 +45,7 @@ const Resume = ({ onBack }) => {
     { title: "Frontend", items: skills.frontend },
     { title: "Backend", items: skills.backend },
     { title: "Tools & Platforms", items: skills.tools },
+    { title: "AI & Prompting", items: skills.ai || [] },
   ];
 
   const handleDownloadPdf = async () => {
@@ -97,6 +110,7 @@ const Resume = ({ onBack }) => {
       };
 
       const loc = profile.contact?.location || personal.location || "";
+      const safePdf = (s) => (s || "").replace(/[—–]/g, "-").replace(/·/g, "|");
 
       // ========== HEADER ==========
       pdf.setFont("helvetica", "bold");
@@ -112,21 +126,14 @@ const Resume = ({ onBack }) => {
       pdf.setFont("helvetica", "normal");
       pdf.setFontSize(9);
       pdf.setTextColor("#444");
-      pdf.text(`${personal.email}  |  ${personal.phone}  |  ${loc}`, ml, y);
+      pdf.text(safePdf(`${personal.email}  |  ${personal.phone}  |  ${loc}`), ml, y);
       y += 5.5;
       pdf.text("github.com/sheerazpaul  |  linkedin.com/in/sheerazpaul", ml, y);
       y += 12;
 
       // ========== SUMMARY ==========
       section("Professional Summary");
-      writeText(
-        "Full Stack Developer with 1+ year of experience architecting and delivering production-grade web applications, " +
-        "backed by one year of front-end expertise. Proven ability to build React-driven interfaces, Django-powered backends, " +
-        "and RESTful APIs with a focus on clean architecture, performance optimization, and user-centric design. " +
-        "Passionate about shipping scalable digital solutions that solve real-world problems.",
-        9.5,
-        "#222"
-      );
+      writeText(safePdf(SUMMARY_TEXT), 9.5, "#222");
 
       // ========== SKILLS ==========
       section("Technical Skills");
@@ -141,7 +148,7 @@ const Resume = ({ onBack }) => {
         pdf.text(cat.title.toUpperCase(), ml, y);
         y += 5.5;
         // Remove percentage from skill names
-        const names = cat.items.map((s) => s.name).join("  •  ");
+        const names = cat.items.map((s) => safePdf(s.name)).join("  •  ");
         writeText(names, 8.5, "#333", "normal", 3);
         y += 2;
       });
@@ -156,16 +163,16 @@ const Resume = ({ onBack }) => {
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(11);
         pdf.setTextColor(0);
-        pdf.text(exp.role, ml, y);
+        pdf.text(safePdf(exp.role), ml, y);
         y += 6;
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(9.5);
         pdf.setTextColor(0);
-        pdf.text(`${exp.company}  |  ${exp.duration}`, ml, y);
+        pdf.text(safePdf(`${exp.company}  |  ${exp.duration}`), ml, y);
         y += 6.5;
-        if (exp.description) writeText(exp.description, 9, "#333");
-        (exp.responsibilities || []).forEach((r) => bullet(r, 9, "#333"));
-        (exp.achievements || []).forEach((a) => bullet(a, 9, "#333"));
+        if (exp.description) writeText(safePdf(exp.description), 9, "#333");
+        (exp.responsibilities || []).forEach((r) => bullet(safePdf(r), 9, "#333"));
+        (exp.achievements || []).forEach((a) => bullet(safePdf(a), 9, "#333"));
         y += 3;
       });
 
@@ -180,12 +187,12 @@ const Resume = ({ onBack }) => {
           pdf.setFont("helvetica", "bold");
           pdf.setFontSize(10);
           pdf.setTextColor(0);
-          pdf.text(edu.degree, ml, y);
+          pdf.text(safePdf(edu.degree), ml, y);
           y += 5.5;
           pdf.setFont("helvetica", "normal");
           pdf.setFontSize(9);
           pdf.setTextColor("#444");
-          pdf.text(`${edu.institute}  |  ${edu.duration}`, ml, y);
+          pdf.text(safePdf(`${edu.institute}  |  ${edu.duration}`), ml, y);
           y += 8;
         });
       }
@@ -198,7 +205,7 @@ const Resume = ({ onBack }) => {
         }
         section("Languages");
         const langStr = updatedLanguages.map((l) => `${l.name} (${l.proficiency})`).join("  •  ");
-        writeText(langStr, 9, "#333");
+        writeText(safePdf(langStr), 9, "#333");
         y += 3;
       }
 
@@ -217,24 +224,39 @@ const Resume = ({ onBack }) => {
       );
       y += 3;
       projects.forEach((p, i) => {
-        if (y + 15 > ph - 18) {
+        if (y + 18 > ph - 18) {
           pdf.addPage();
           y = mt;
         }
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(10);
         pdf.setTextColor(0);
-        pdf.text(`${i + 1}. ${p.title}`, ml, y);
-        y += 6;
-        if (p.tech && p.tech.length) {
+        const titleLine = p.status
+          ? `${i + 1}. ${safePdf(p.title)} (${safePdf(p.status)})`
+          : `${i + 1}. ${safePdf(p.title)}`;
+        pdf.text(titleLine, ml, y);
+        y += 5.5;
+        if (p.url) {
+          if (y + 6 > ph - 18) {
+            pdf.addPage();
+            y = mt;
+          }
           pdf.setFont("helvetica", "normal");
-          pdf.setFontSize(8);
-          pdf.setTextColor("#444");
-          pdf.text(p.tech.join("  •  "), ml + 5, y);
-          y += 5.5;
+          pdf.setFontSize(8.5);
+          pdf.setTextColor("#1d4ed8");
+          pdf.textWithLink(
+            p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+            ml + 5,
+            y,
+            { url: p.url }
+          );
+          y += 5;
+        }
+        if (p.tech && p.tech.length) {
+          writeText(safePdf(p.tech.join("  •  ")), 8, "#444", "normal", 5);
         }
         if (p.description && p.description !== ".") {
-          writeText(p.description, 8.5, "#555", "normal", 5);
+          writeText(safePdf(p.description), 8.5, "#555", "normal", 5);
         }
         y += 2;
       });
@@ -382,14 +404,7 @@ const Resume = ({ onBack }) => {
                 <h3 className="text-[10px] font-bold tracking-[2px] uppercase text-gray-700 mb-3">
                   Professional Summary
                 </h3>
-                <p className="text-sm leading-relaxed text-gray-700">
-                  Full Stack Developer with 1+ year of experience architecting and delivering
-                  production-grade web applications, backed by one year of front-end expertise.
-                  Proven ability to build React-driven interfaces, Django-powered backends, and
-                  RESTful APIs with a focus on clean architecture, performance optimization, and
-                  user-centric design. Passionate about shipping scalable digital solutions that
-                  solve real-world problems.
-                </p>
+                <p className="text-sm leading-relaxed text-gray-700">{SUMMARY_TEXT}</p>
               </div>
 
               {/* Experience */}
@@ -456,16 +471,30 @@ const Resume = ({ onBack }) => {
                 <div className="space-y-3">
                   {projects.map((p, i) => (
                     <div key={i} className="p-4 border border-gray-200 rounded-xl bg-gray-50/50">
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <h4 className="text-sm font-bold text-black">{p.title}</h4>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-sm font-bold text-black">{p.title}</h4>
+                          {p.status && (
+                            <span
+                              className={`inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full ${
+                                p.status.includes("Building")
+                                  ? "bg-sky-100 text-sky-800"
+                                  : "bg-emerald-100 text-emerald-800"
+                              }`}
+                            >
+                              {p.status}
+                            </span>
+                          )}
+                        </div>
                         {p.url && (
                           <a
                             href={p.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-gray-400 transition-colors shrink-0 hover:text-black"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 transition-colors shrink-0 hover:text-blue-800 hover:underline"
                           >
-                            <ExternalLink size={13} />
+                            {formatDomain(p.url)}
+                            <ExternalLink size={12} />
                           </a>
                         )}
                       </div>
